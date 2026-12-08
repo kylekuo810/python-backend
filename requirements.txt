@@ -1,0 +1,13 @@
+# 這個檔案列出專案需要的 Python 套件，每行一個套件名稱。
+# 以 # 開頭的是註解，pip 讀取套件清單時會略過這些行。
+
+# FastAPI 是用來開發 API 的框架。在 main.py 中，app = FastAPI() 會建立應用程式。
+# @app.get("/hello") 會登記一條路由，讓 FastAPI 知道收到 GET /hello 請求時，
+# 應該呼叫 hello() 函式。FastAPI 會將函式回傳的 Python 字典轉成 JSON 回應。
+fastapi
+
+# Uvicorn 是執行應用程式的網頁伺服器，負責監聽連線、接收 HTTP 請求並送出回應。
+# 它透過 ASGI（Python 網頁伺服器與應用程式之間的介面）與 FastAPI 溝通。
+# 以瀏覽器請求 /hello 為例，Uvicorn 先接收請求，再透過 ASGI 交給 FastAPI。
+# FastAPI 根據路由呼叫 hello() 並產生 JSON 回應，再由 Uvicorn 將回應送回瀏覽器。
+uvicorn
